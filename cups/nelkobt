@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""
+Optional CUPS backend for Nelko Bluetooth thermal label printers (TSPL2 over RFCOMM).
+
+Device URI format:
+    nelkobt://AA:BB:CC:DD:EE:FF/1
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urlparse
+
+from nelko_print.bluetooth import send_payload
+from nelko_print.tspl import build_tspl_page, load_input_pages
+
+
+def main() -> int:
+    # CUPS device discovery mode (0 arguments)
+    if len(sys.argv) == 1:
+        print('direct nelkobt "Unknown" "Nelko Bluetooth Thermal Printer (TSPL)"')
+        return 0
+
+    if len(sys.argv) not in (6, 7):
+        print(f"Usage: {sys.argv[0]} job-id user title copies options [file]", file=sys.stderr)
+        return 1
+
+    device_uri = os.environ.get("DEVICE_URI", "")
+    parsed = urlparse(device_uri)
+    if parsed.scheme != "nelkobt" or not parsed.netloc:
+        print(f"ERROR: Invalid DEVICE_URI: {device_uri!r}", file=sys.stderr)
+        return 1
+
+    mac = parsed.netloc.strip().upper()
+    channel_str = parsed.path.lstrip("/")
+    channel = int(channel_str) if channel_str.isdigit() else 1
+
+    copies = max(1, int(sys.argv[4])) if sys.argv[4].isdigit() else 1
+
+    if len(sys.argv) == 7:
+        input_path = Path(sys.argv[6])
+        cleanup_path = None
+    else:
+        data = sys.stdin.buffer.read()
+        tmp = tempfile.NamedTemporaryFile(prefix="nelko_cups_", suffix=".pdf", delete=False)
+        tmp.write(data)
+        tmp.close()
+        input_path = Path(tmp.name)
+        cleanup_path = input_path
+
+    try:
+        pages = load_input_pages(input_path)
+        payload = b"".join(
+            build_tspl_page(img, copies=copies).tspl_payload for img in pages
+        )
+        send_payload(mac, payload, channel=channel)
+        return 0
+    except Exception as exc:
+        print(f"ERROR: nelkobt print failed: {exc}", file=sys.stderr)
+        return 1
+    finally:
+        if cleanup_path and cleanup_path.exists():
+            cleanup_path.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

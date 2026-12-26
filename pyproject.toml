@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nelko-print"
+version = "0.1.0"
+description = "Linux Bluetooth (RFCOMM) TSPL printing tool and optional CUPS backend for Nelko 4x6 thermal label printers"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=9.0",
+]
+keywords = ["nelko", "pl70e", "thermal-printer", "tspl", "bluetooth", "linux", "cups", "label-printer"]
+classifiers = [
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Printing",
+]
+
+[project.scripts]
+nelko-print = "nelko_print.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nelko_print*"]

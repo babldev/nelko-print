@@ -1,0 +1,43 @@
+*PPD-Adobe: "4.3"
+*FormatVersion: "4.3"
+*FileVersion: "0.1"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PCFileName: "NELKO4X6.PPD"
+*Manufacturer: "Nelko"
+*Product: "(PL70e-BT)"
+*ModelName: "Nelko PL70e-BT 4x6 Thermal Printer"
+*ShortNickName: "Nelko PL70e-BT 4x6"
+*NickName: "Nelko PL70e-BT 4x6 Thermal Printer (Bluetooth TSPL)"
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*ColorDevice: False
+*DefaultColorSpace: Gray
+*Throughput: "1"
+*cupsVersion: 2.0
+*cupsManualCopies: False
+*cupsFilter: "application/pdf 0 -"
+
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: w288h432
+*PageSize w288h432/4 x 6 in Shipping Label: "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: w288h432
+*PageRegion w288h432/4 x 6 in Shipping Label: "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: w288h432
+*ImageableArea w288h432/4 x 6 in Shipping Label: "0 0 288 432"
+
+*DefaultPaperDimension: w288h432
+*PaperDimension w288h432/4 x 6 in Shipping Label: "288 432"
+
+*OpenUI *Resolution/Resolution: PickOne
+*OrderDependency: 20 AnySetup *Resolution
+*DefaultResolution: 203dpi
+*Resolution 203dpi/203 DPI: "<</HWResolution[203 203]>>setpagedevice"
+*CloseUI: *Resolution
